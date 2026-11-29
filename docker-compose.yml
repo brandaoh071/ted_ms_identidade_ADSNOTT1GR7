@@ -1,0 +1,9 @@
+services:
+  postgres-identidade:
+    image: postgres:17-alpine
+    container_name: ted-postgres-identidade
+    environment:
+      POSTGRES_DB: ted_identidade
+      POSTGRES_USER: ted
+      POSTGRES_PASSWORD: ted
+    ports: ["5433:5432"]

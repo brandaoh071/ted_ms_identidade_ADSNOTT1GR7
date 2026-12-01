@@ -50,6 +50,12 @@ public class UsuarioService implements UsuarioApi {
         buscar(usuarioId).reativar();
     }
 
+    /** COLABORADOR só pode gerir contas de discente (perfil USUARIO apenas). */
+    @Transactional(readOnly = true)
+    public boolean contaSomenteDeUsuario(Long usuarioId) {
+        return buscar(usuarioId).nomesDosPerfis().equals(Set.of(NomePerfil.USUARIO));
+    }
+
     private Usuario buscar(Long usuarioId) {
         return usuarios.findById(usuarioId)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Usuário", usuarioId));

@@ -33,7 +33,7 @@ public class AuthService {
         TokenService.TokenGerado gerado = usuarios.findByLoginIgnoreCase(login)
                 .map(tokens::gerar)
                 .orElseThrow(() -> new BadCredentialsException("Login ou senha inválidos"));
-        registro.sucesso(gerado.usuarioId(), gerado.login(), String.join(",", gerado.perfis()));
+        registro.sucesso(gerado.usuarioId(), gerado.login(), String.join(",", gerado.perfis()), gerado.token());
         return gerado;
     }
 }
